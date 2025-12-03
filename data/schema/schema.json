@@ -174,24 +174,46 @@
       "description": "Component / group of packages this package belongs to. Check available components via `eopkg lc`.",
       "anyOf": [
         {
-          "$ref": "#/definitions/componentType"
+          "if": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": [
+                "string",
+                "object"
+              ]
+            }
+          },
+          "then": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/componentType"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/definitions/componentType"
+                  }
+                }
+              ]
+            }
+          },
+          "else": {
+            "if": {
+              "type": "string"
+            },
+            "then": {
+              "$ref": "#/definitions/componentType"
+            },
+            "else": {
+              "type": "string"
+            }
+          }
         },
         {
-          "type": "array",
-          "minItems": 2,
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/definitions/componentType"
-              },
-              {
-                "type": "object",
-                "additionalProperties": {
-                  "$ref": "#/definitions/componentType"
-                }
-              }
-            ]
-          }
+          "$ref": "#/definitions/componentType"
         }
       ]
     },
